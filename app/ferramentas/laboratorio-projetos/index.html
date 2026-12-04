@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Laboratório</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/extra.css">
+<link rel="stylesheet" href="css/antigo.css">
+</head>
+<body>
+<header>
+  <div class="topo"><h1>🔬 Laboratório</h1><span class="chip" id="versao">v01/12-A (18/11-C completo)</span></div>
+  <div class="barra">
+    <label class="sel">📂 Projeto <select id="sel-a"></select></label>
+    <button class="btn" id="b-importar">➕ Importar</button>
+  </div>
+</header>
+<nav class="abas" id="abas">
+  <button class="aba on" data-t="projetos">📂 Projetos</button>
+  <button class="aba" data-t="plano">🗺️ Plano macro</button>
+  <button class="aba" data-t="comparar">⚖️ Comparar A × B</button>
+  <button class="aba" data-t="desmontar">🔪 Desmontar</button>
+  <button class="aba" data-t="mapa">🔗 Mapa</button>
+  <button class="aba" data-t="editar">✏️ Editar</button>
+  <button class="aba" data-t="previa">🧪 Prévia</button>
+  <button class="aba" data-t="fatiador">✂️ Fatiador</button>
+  <button class="aba" data-t="recuperar">♻️ Recuperar</button>
+  <button class="aba" data-t="brincar">🧸 Brincar</button>
+  <button class="aba" data-t="combinar">🧬 Combinar</button>
+  <button class="aba" data-t="grupos">🧩 Grupos</button>
+  <button class="aba" data-t="raiox">🔍 Raio-X APK/EXE</button>
+  <button class="aba" data-t="desembrulhar">📦 Desembrulhar</button>
+  <button class="aba" data-t="ia">🤖 IA</button>
+  <button class="aba" data-t="memoria">📒 Memória</button>
+  <button class="aba" data-t="terminal">💻 Terminal</button>
+  <button class="aba" data-t="ferramentas">🧰 Ferramentas</button>
+</nav>
+<main>
+  <section data-p="projetos">
+    <div class="card">
+      <h2>Importar um projeto</h2>
+      <p class="muted">Cada projeto fica <b>separado, com nome</b>. Nada se mistura.</p>
+      <div class="linha">
+        <button class="btn p" id="b-zip">🗜 .zip / .tar.gz</button>
+        <button class="btn" id="b-pasta">📁 Pasta</button>
+        <button class="btn" id="b-html">📄 Um HTML só (ou vários arquivos)</button>
+        <button class="btn" id="b-colar">✍️ Colar código</button>
+      </div>
+      <input type="file" id="f-zip" accept=".zip,.tar,.gz,.tgz,.taz,.apk,.aab,application/zip,application/gzip,application/x-tar,application/vnd.android.package-archive" hidden>
+      <input type="file" id="f-pasta" webkitdirectory multiple hidden>
+      <input type="file" id="f-html" multiple hidden>
+    </div>
+    <div class="card"><h2>Meus projetos</h2><div id="v-projetos"></div></div>
+  </section>
+
+  <section data-p="plano" hidden>
+    <div class="card">
+      <div class="linha"><b id="plano-nome"></b><span class="cresce"></span><button class="btn p" id="b-plano-baixar">⤓ Baixar o plano (.md)</button><button class="btn" id="b-plano-copiar">📋 Copiar para a IA</button></div>
+      <p class="muted pequeno">O plano completo do projeto escolhido lá em cima: mapa, como carrega, o que cada arquivo e função faz, quem chama quem, dependências, rotas, problemas e o que olhar quando algo quebrar. No fim, o pedido pronto para a IA.</p>
+    </div>
+    <div id="v-plano" class="md"></div>
+  </section>
+
+  <section data-p="comparar" hidden>
+    <div class="card">
+      <div class="linha">
+        <label class="sel">A (o que funciona) <select id="cmp-a"></select></label>
+        <label class="sel">B (o que não funciona) <select id="cmp-b"></select></label>
+      </div>
+      <div class="linha"><label class="pequeno"><input type="checkbox" id="cmp-esp" checked> não contar diferença só de espaço</label><span class="cresce"></span><button class="btn p" id="b-cmp">⚖️ Comparar</button><button class="btn" id="b-cmp-baixar">⤓ Relatório (.md)</button><button class="btn" id="b-cmp-copiar">📋 Copiar para a IA</button></div>
+    </div>
+    <div id="v-cmp"></div>
+  </section>
+
+  <section data-p="desmontar" hidden><div id="panel-desmontar"></div></section>
+  <section data-p="mapa" hidden><div id="panel-mapa"></div></section>
+  <section data-p="editar" hidden><div id="panel-editar"></div></section>
+  <section data-p="previa" hidden><div id="panel-previa"></div></section>
+  <section data-p="fatiador" hidden><div id="panel-fatiador"></div></section>
+  <section data-p="recuperar" hidden><div id="panel-recuperar"></div></section>
+  <section data-p="brincar" hidden><div id="panel-brincar"></div></section>
+  <section data-p="combinar" hidden><div id="panel-combinar"></div></section>
+  <section data-p="grupos" hidden><div id="panel-grupos"></div></section>
+  <section data-p="raiox" hidden><div id="panel-raiox"></div></section>
+  <section data-p="desembrulhar" hidden><div id="panel-desembrulhar"></div></section>
+  <section data-p="ia" hidden><div id="panel-ia"></div></section>
+  <section data-p="memoria" hidden><div id="panel-memoria"></div></section>
+  <section data-p="terminal" hidden><div id="panel-terminal" class="card"></div></section>
+  <section data-p="ferramentas" hidden><div id="panel-ferramentas"></div></section>
+</main>
+<div id="aviso" class="aviso" hidden></div>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/acorn.min.js"></script>
+<script src="js/00-base.js"></script>
+<script src="js/10-banco.js"></script>
+<script src="js/20-importar.js"></script>
+<script src="js/30-analise.js"></script>
+<script src="js/40-plano.js"></script>
+<script src="js/50-comparar.js"></script>
+<script src="js/60-ferramentas.js"></script>
+<script src="js/70-ia.js"></script>
+<script src="js/75-memoria.js"></script>
+<script src="js/80-terminal.js"></script>
+<script src="js/90-lab-ponte.js"></script>
+<script src="js/91-lab-base.js"></script>
+<script src="js/92-lab-mapa.js"></script>
+<script src="js/93-lab-previa.js"></script>
+<script src="js/94-lab-desmontar.js"></script>
+<script src="js/95-fatiador.js"></script>
+<script src="js/96-recuperar.js"></script>
+<script src="js/97-brincar.js"></script>
+<script src="js/98-combinar.js"></script>
+<script src="js/98w-desembrulhar.js"></script>
+<script src="js/98x-raiox.js"></script>
+<script src="js/98x2-raiox-mais.js"></script>
+<script src="js/98y-grupos.js"></script>
+<script src="js/98z-navegar.js"></script>
+<script src="js/96e-editar.js"></script>
+<script src="js/96f-ponte-studio.js"></script>
+<script src="js/99-app.js"></script>
+<script>window.TEMA_APP = { id: 'laboratorio', barra: 'header .topo', padrao: 'escuro', cores: {
+  escuro: null,
+  claro: { '--bg': '#f4f6fb', '--bg2': '#ffffff', '--bg3': '#eaeff7', '--tx': '#172033', '--mu': '#55627a', '--li': '#cfd8e6', '--az': '#2563eb', '--ok': '#15803d', '--er': '#c0262d', '--am': '#a15c00' },
+  contraste: { '--bg': '#000000', '--bg2': '#0b0b0b', '--bg3': '#171717', '--tx': '#ffffff', '--mu': '#e2e2e2', '--li': '#8c8c8c', '--az': '#5aaeff', '--ok': '#4dff8f', '--er': '#ff7070', '--am': '#ffd33d' },
+  papel: { '--bg': '#f2e9d6', '--bg2': '#fbf5e7', '--bg3': '#eee1c4', '--tx': '#2a2115', '--mu': '#67563c', '--li': '#d6c5a2', '--az': '#8a5514', '--ok': '#3d6a28', '--er': '#9b2c2c', '--am': '#9a5600' }  },
+  extra: (function () { const c = 'header{background:var(--bg2)!important}.aviso{background:var(--bg2)!important;color:var(--tx)!important}#lab-nav button{background:var(--bg3)!important;color:var(--tx)!important}.lado .l{border-bottom-color:rgba(0,0,0,.05)!important}'; return { claro: c, papel: c }; })() };</script>
+<script src="js/tema.js"></script>
+</body>
+</html>
